@@ -1,0 +1,24 @@
+# Dependencias web (se regeneran con npm install)
+node_modules/
+
+# Build web (se regenera con npm run build)
+dist/
+
+# Salida de compilación Android (se regenera con android/build-apk.sh)
+android/build/
+
+# Copia de los archivos web que el script mete en assets/
+android/src/main/assets/
+
+# Clave de depuración local: no se comparte
+android/*.keystore
+
+# APK construido (se regenera con android/build-apk.sh)
+*.apk
+*.idsig
+
+# Secretos locales si algún día se añaden
+.env
+.env.*
+
+.DS_Store
