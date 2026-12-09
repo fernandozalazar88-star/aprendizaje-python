@@ -1,7 +1,7 @@
 # Aprendizaje Python
 
 Learn Python by playing: an educational quiz (UI in Spanish) with 5 levels,
-50 questions, hints, streaks and synthesized sounds. Version 1.0.
+50 questions, hints, streaks and synthesized sounds. Version 1.2.
 Works fully offline; no permissions requested.
 
 <p>
@@ -17,10 +17,17 @@ Works fully offline; no permissions requested.
   without examples and without revealing the correct option.
 - **Explanation + code example after answering** — every question has one.
 - **Mistake review round** — questions you miss come back at the end of the level.
+- **Spaced review** — missed questions return after 1 → 3 → 7 → 16 days until
+  mastered, with a “Repaso de hoy” card on the levels screen.
+- **Jokers (1 per level session):** 50:50, “Ver ejemplo” (−10 pts if correct)
+  and “Segunda oportunidad” (retry the question; a corrected answer is worth 5 pts).
 - **Two streaks:** daily streak (consecutive days playing) and in-session
   correct-answer streak, with a points bonus.
+- **Per-topic statistics and 11 achievements** — accuracy by category with a
+  “topic to reinforce” hint, plus unlockable achievements tracked in the profile.
 - **Progress saved locally** in `localStorage` (points, best accuracy per level,
-  streaks). Levels unlock at 70% accuracy or higher.
+  streaks, categories, review schedule, achievements). Levels unlock at 70%
+  accuracy or higher.
 - **Sounds synthesized with the Web Audio API** — no audio files, toggle 🔊/🔇.
 - Animated feedback, progress bar and confetti when a level is passed.
 - Self-hosted font, production Content-Security-Policy, no network requests.

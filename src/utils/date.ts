@@ -14,3 +14,14 @@ export function daysBetween(fromKey: string, toKey: string): number {
   const to = Date.UTC(toYear, toMonth - 1, toDay)
   return Math.round((to - from) / 86_400_000)
 }
+
+/** Suma `days` días a una clave `YYYY-MM-DD` y devuelve la nueva clave. */
+export function addDays(key: string, days: number): string {
+  const [year, month, day] = key.split('-').map(Number)
+  const date = new Date(Date.UTC(year, month - 1, day))
+  date.setUTCDate(date.getUTCDate() + days)
+  const y = date.getUTCFullYear()
+  const m = String(date.getUTCMonth() + 1).padStart(2, '0')
+  const d = String(date.getUTCDate()).padStart(2, '0')
+  return `${y}-${m}-${d}`
+}

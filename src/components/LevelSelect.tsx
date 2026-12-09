@@ -1,12 +1,15 @@
 import { LEVELS, PASS_THRESHOLD } from '../data/levels'
 import type { Profile } from '../hooks/useProgress'
+import { ProgressPanel } from './ProgressPanel'
 import { SoundToggle } from './SoundToggle'
 
 interface LevelSelectProps {
   profile: Profile
   isLevelCompleted: (levelId: number) => boolean
   activeStreak: number
+  dueReviewCount: number
   onSelectLevel: (levelId: number) => void
+  onReview: () => void
   onReset: () => void
 }
 
@@ -14,7 +17,9 @@ export function LevelSelect({
   profile,
   isLevelCompleted,
   activeStreak,
+  dueReviewCount,
   onSelectLevel,
+  onReview,
   onReset,
 }: LevelSelectProps) {
   const handleReset = () => {
@@ -78,6 +83,8 @@ export function LevelSelect({
           )
         })}
       </main>
+
+      <ProgressPanel profile={profile} dueReviewCount={dueReviewCount} onReview={onReview} />
 
       <footer className="levels-footer">
         <button className="link-muted" onClick={handleReset}>

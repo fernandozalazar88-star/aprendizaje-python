@@ -22,8 +22,8 @@ RES_DIR="$SRC_MAIN/res"
 JAVA_SRC="$SRC_MAIN/java/com/aprendizajepython/app/MainActivity.java"
 
 # Bump both on every rebuild so updates install over the previous version.
-VERSION_CODE=1
-VERSION_NAME="1.0"
+VERSION_CODE=3
+VERSION_NAME="1.2"
 
 echo "==> Building web app (npm run build)"
 (cd "$PROJECT_DIR" && npm run build)

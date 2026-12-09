@@ -363,6 +363,140 @@ code {
   color: var(--color-error);
 }
 
+/* Panel de progreso: repaso, estadísticas por tema y logros */
+.progress-panel {
+  margin-top: 1.75rem;
+  animation: fade-up 0.35s ease backwards;
+}
+
+.review-due-card {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  text-align: left;
+  background: var(--color-warning-soft);
+  border: 2px solid transparent;
+  border-radius: var(--radius-lg);
+  padding: 1rem 1.1rem;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+button.review-due-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-warning);
+}
+
+.review-due-card.empty {
+  background: var(--color-success-soft);
+  cursor: default;
+}
+
+.review-due-icon {
+  font-size: 1.6rem;
+}
+
+.review-due-text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.review-due-text small {
+  color: var(--color-text-secondary);
+  font-size: 0.85rem;
+}
+
+.review-due-arrow {
+  font-weight: 800;
+  color: var(--color-warning);
+}
+
+.progress-heading {
+  font-size: 1.05rem;
+  margin: 1.5rem 0 0.75rem;
+}
+
+.progress-empty {
+  color: var(--color-text-secondary);
+  font-size: 0.9rem;
+}
+
+.category-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.category-stat-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  margin-bottom: 0.3rem;
+}
+
+.category-track {
+  height: 8px;
+  border-radius: 50px;
+  background: var(--color-bg-secondary);
+  overflow: hidden;
+}
+
+.category-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-accent);
+  transition: width 0.35s ease;
+}
+
+.weak-topic {
+  margin-top: 0.6rem;
+  font-size: 0.9rem;
+  color: var(--color-text-secondary);
+}
+
+.achievements-count {
+  color: var(--color-text-secondary);
+  font-size: 0.85rem;
+}
+
+.achievements-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.6rem;
+}
+
+.achievement-card {
+  background: var(--color-bg-secondary);
+  border-radius: var(--radius-md);
+  padding: 0.8rem 0.6rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.achievement-card.locked {
+  opacity: 0.45;
+}
+
+.achievement-icon {
+  font-size: 1.3rem;
+}
+
+.achievement-title {
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.achievement-description {
+  font-size: 0.72rem;
+  color: var(--color-text-secondary);
+  line-height: 1.35;
+}
+
 /* ============================================================
    Quiz
    ============================================================ */
@@ -551,6 +685,46 @@ code {
   animation: fade-up 0.2s ease;
 }
 
+.revealed-example {
+  margin-bottom: 1.25rem;
+  animation: fade-up 0.2s ease;
+}
+
+.jokers-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.jokers-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--color-text-secondary);
+}
+
+.joker-btn {
+  border: 1px solid var(--border-color);
+  background: var(--color-bg-primary);
+  border-radius: 50px;
+  padding: 0.45rem 0.8rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s ease, transform 0.15s ease, opacity 0.15s ease;
+}
+
+.joker-btn:hover:not(:disabled) {
+  border-color: var(--color-accent);
+  transform: translateY(-1px);
+}
+
+.joker-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
 .options {
   display: flex;
   flex-direction: column;
@@ -701,6 +875,23 @@ code {
   box-shadow: 0 6px 16px rgba(59, 130, 246, 0.35);
 }
 
+.btn-second-chance {
+  align-self: flex-start;
+  background: transparent;
+  color: var(--color-warning);
+  border: 2px solid var(--color-warning);
+  border-radius: 50px;
+  padding: 0.6rem 1.2rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.btn-second-chance:hover {
+  background: var(--color-warning-soft);
+  transform: translateY(-1px);
+}
+
 /* ============================================================
    Resultados
    ============================================================ */
@@ -809,6 +1000,45 @@ code {
   padding: 0.9rem 1.1rem;
   font-weight: 700;
   text-align: center;
+}
+
+.new-achievements {
+  background: var(--color-warning-soft);
+  border-radius: var(--radius-lg);
+  padding: 1rem 1.25rem;
+  animation: pop-in 0.35s ease;
+}
+
+.new-achievements h2 {
+  font-size: 1rem;
+  margin-bottom: 0.6rem;
+}
+
+.new-achievement-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.35rem 0;
+}
+
+.new-achievement-title {
+  font-weight: 700;
+}
+
+.new-achievement-description {
+  font-size: 0.85rem;
+  color: var(--color-text-secondary);
+}
+
+.session-categories h2 {
+  font-size: 1rem;
+  margin-bottom: 0.6rem;
+}
+
+.session-category-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
 }
 
 .mistakes h2 {
@@ -980,6 +1210,10 @@ code {
 
 @media (max-width: 520px) {
   .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .achievements-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 

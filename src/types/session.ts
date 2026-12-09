@@ -7,8 +7,11 @@ export interface AnswerRecord {
   isCorrect: boolean
 }
 
+export type SessionMode = 'level' | 'review'
+
 /** Resumen de una sesión terminada, tal como lo consume la pantalla de resultados. */
 export interface SessionSummary {
+  mode: SessionMode
   levelId: number
   correct: number
   total: number
